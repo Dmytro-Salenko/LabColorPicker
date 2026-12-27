@@ -1,0 +1,16 @@
+.DS_Store
+Thumbs.db
+__MACOSX/
+node_modules/
+*.acb
+*.ase
+*.ai
+*.zip
+*.zxp
+*.p12
+*.pfx
+*.pem
+*.key
+.env
+.env.*
+diag.json

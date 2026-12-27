@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>LabColorPicker</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app">
+    <div class="row">
+      <div class="select-wrap">
+        <select id="libSelect" title="Color book"></select>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="search">
+        <svg class="search-ico" viewBox="0 0 18 18"><circle cx="7.5" cy="7.5" r="5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M11.2 11.2L16 16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <input id="search" type="text" placeholder="Name, number or #HEX" spellcheck="false" autocomplete="off">
+      </div>
+      <button id="btnPicker" class="tool-btn" title="Eyedropper: track the selected object's fill">
+        <svg viewBox="0 0 18 18">
+          <path d="M12.6 1.6c.8-.8 2.1-.8 2.9 0l.9.9c.8.8.8 2.1 0 2.9l-1.9 1.9.6.6c.3.3.3.8 0 1.1l-.5.5c-.3.3-.8.3-1.1 0L8.6 4.6c-.3-.3-.3-.8 0-1.1l.5-.5c.3-.3.8-.3 1.1 0l.6.6z" fill="currentColor"/>
+          <path d="M9.9 6.4L3.6 12.7c-.3.3-.5.7-.5 1.1v.6l-1.4 1.4.6.6 1.4-1.4h.6c.4 0 .8-.2 1.1-.5l6.3-6.3" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </div>
+
+    <div id="grid" class="grid"></div>
+
+    <div class="bar">
+      <span id="count" class="count"></span>
+      <span class="bar-icons">
+        <button id="btnSize" class="bar-btn" title="Swatch size">
+          <svg viewBox="0 0 18 18"><rect x="2" y="2" width="6" height="6" fill="currentColor"/><rect x="10" y="2" width="6" height="6" fill="currentColor"/><rect x="2" y="10" width="6" height="6" fill="currentColor"/><rect x="10" y="10" width="6" height="6" fill="currentColor"/></svg>
+        </button>
+        <button id="btnImport" class="bar-btn" title="Import color book (.acb, .ase, .ai)">
+          <svg viewBox="0 0 18 18"><path d="M2 4.5h4.5l1.5 1.5H16v8.5H2z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M9 8v5M6.5 10.5h5" stroke="currentColor" stroke-width="1.3"/></svg>
+        </button>
+      </span>
+    </div>
+
+    <div class="compare">
+      <div id="cmpYour" class="cmp-half"><span>Your color</span></div>
+      <div id="cmpPantone" class="cmp-half"><span id="cmpPantoneLabel">Swatch</span></div>
+    </div>
+
+    <div class="title" id="selName">—</div>
+    <div class="sub" id="selInfo">&nbsp;</div>
+
+    <div class="sep"></div>
+
+    <div class="your-line">
+      <div class="chip" id="yourChip"></div>
+      <div id="yourInfo" class="ellip">Your color: none</div>
+    </div>
+
+    <div class="caption">Nearest in this library</div>
+    <div id="nearest" class="nearest"></div>
+
+    <div class="status ellip" id="status">Eyedropper off</div>
+
+    <div class="buttons">
+      <button id="btnApply" class="btn" title="Fill the selection with this spot color. Shift+click applies to stroke">Apply</button>
+      <button id="btnAdd" class="btn primary" title="Add as a spot swatch to the document">Add to Swatches</button>
+    </div>
+  </div>
+
+  <script src="js/colormath.js"></script>
+  <script src="js/parsers.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
